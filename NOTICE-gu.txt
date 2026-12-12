@@ -1,0 +1,18 @@
+Gujarati words from gu-wordlist by Kartik Mistry and the Utkarsh Project,
+from https://github.com/kartikm/gu-wordlist, used under the GNU General
+Public License version 3 or later. The upstream list is offered as GPL-2+;
+version 3 is taken here under that "or later".
+
+The lists in this game are a modified version of gu-wordlist.txt: filtered
+per board length to words of three and of five aksharas, each written with
+nothing but the 43 keys the game's keyboard offers and the marks they take —
+so no halant and no nukta. The answers are a second filter on top of that,
+dropping grammatically inflected forms. Those modified lists are published at
+https://github.com/savanbthakkar/clueberry-wordlists, which is how the GPL's
+requirement to make the corresponding source available is met.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+A copy of the licence is in LICENSE-GPL-3.0.txt, and you can also obtain one
+at https://www.gnu.org/licenses/.
