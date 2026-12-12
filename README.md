@@ -25,8 +25,10 @@ Gujarati lists are under the GPL v3 or later (`LICENSE-GPL-3.0.txt`). Each
 | --- | --- | --- |
 | `es/es-5.txt` | Spanish, five letters, one per line | 9,025 |
 | `fr/fr-5.txt` | French, five letters, one per line | 7,044 |
-| `gu/gu-3.txt` | Gujarati, three aksharas, one per line | 52,774 |
-| `gu/gu-5.txt` | Gujarati, five aksharas, one per line | 36,217 |
+| `gu/gu-3.txt` | Gujarati, three aksharas, folded to base letters | 11,303 |
+| `gu/gu-5.txt` | Gujarati, five aksharas, folded to base letters | 22,619 |
+| `gu/gu-3-as-written.txt` | The same, with the vowel signs still on | 52,774 |
+| `gu/gu-5-as-written.txt` | The same, with the vowel signs still on | 36,217 |
 | `NOTICE-es.txt`, `NOTICE-fr.txt`, `NOTICE-gu.txt` | The attribution each source requires | |
 | `LICENSES.md` | Why each source was chosen, and which were rejected | |
 
@@ -92,8 +94,22 @@ akshara, a consonant with whatever vowel sign rides on it, not a letter. So the
 filter kept words written with nothing but the 43 keys the game's keyboard
 offers and the marks those keys take, and counted base letters rather than
 characters. A halant or a nukta puts a word out: those two marks are what would
-take a tile from 43 states to several hundred. `gu-3.txt` and `gu-5.txt` are
-the same filter asked for three aksharas and for five.
+take a tile from 43 states to several hundred.
+
+**Why there are two Gujarati files per length.** Step 3 above folds a word to
+what the player actually has to type, and for Gujarati that means dropping
+every vowel sign: the game gives the signs away before the first guess, so the
+dictionary only ever answers "are these base letters a word". That fold is
+heavier than the Spanish one. Stripping an accent merges a handful of words;
+stripping every matra merges 52,774 three-akshara words into 11,303 keyed
+entries, so કાન, કોણ and કિન all become કન.
+
+`gu-3.txt` and `gu-5.txt` are the folded lists, because those are what the
+app carries and what it conveys to anyone who installs it — the same thing
+`es-5.txt` and `fr-5.txt` are. The `-as-written` files beside them are the
+step before, with the signs intact. Nothing in the app reads those, and they
+are here because folding is lossy and the unfolded list is the one a person
+would actually want to modify.
 
 Step 3 merges words that differ only by accent, which in French is most of the
 difference between a verb and its participle: `abîme` and `abîmé` are one entry,
@@ -110,4 +126,5 @@ needed to use the lists — these are plain text files — but the steps above a
 written out so the result can be checked against the originals by anyone who
 wants to.
 
-Spanish and French generated 26 November 2026. Gujarati added 12 December 2026.
+Spanish and French generated 26 November 2026. Gujarati added 12 December
+2026, for app version 1.0.7.
